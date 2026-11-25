@@ -1,29 +1,42 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sobre o Autor</title>
-<style>
-body{margin:0;font-family:Arial,sans-serif;background:#e6fffa;color:#064e3b}
-header{background:#064e3b;color:white;padding:20px;text-align:center}
-nav{background:#2dd4bf;padding:12px;text-align:center}
-nav a{color:#064e3b;text-decoration:none;font-weight:bold;margin:0 15px}
-.container{max-width:700px;margin:30px auto;background:white;padding:30px;border-radius:15px;box-shadow:0 5px 15px rgba(0,0,0,0.1);text-align:center}
-.btn{display:inline-block;background:#2dd4bf;color:#064e3b;padding:12px 25px;border-radius:30px;text-decoration:none;font-weight:bold;margin-top:15px}
-.btn:hover{background:#064e3b;color:white}
-.foto{width:120px;height:120px;background:#2dd4bf;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:50px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Site - Sobre o Autor</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><h1>Sobre o Autor</h1></header>
-<nav><a href="index.html">Início</a><a href="detalhes.html">Detalhes</a><a href="sobre.html">Sobre o Autor</a></nav>
-<div class="container">
-<div class="foto">👤</div>
-<h2>PEDRO</h2>
-<p>Oi! Eu sou o Pedro, criador deste site.</p>
-<p>Este é o meu primeiro site publicado na internet!</p>
-<a class="btn" href="index.html">Voltar para Início</a>
-</div>
+  <header>
+    <h1>Meu Site</h1>
+
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="btn-abrir">☰</label>
+    <label for="menu-toggle" class="btn-fechar">✖</label>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="detalhes.html">Detalhes</a></li>
+        <li><a href="sobre.html">Sobre o Autor</a></li>
+        <li><a href="admin/login.html">Admin</a></li>
+        <li><a href="admin/livros.html">Cadastrar Livros</a></li>
+        <li><a href="admin/usuarios.html">Cadastrar Usuários</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Sobre o Autor</h2>
+    <article>
+      <p>Nome: PEDRO</p>
+      <p>Sobre mim:Meu nome é Pedro Iarley, sou aluno do IFCE, gosto de tecnologia e estou aprendendo a criar sites.</p>
+    </article>
+  </main>
+
+  <footer>
+    <p>Feito por: PEDRO</p>
+    <a href="sobre.html">Sobre o autor</a>
+  </footer>
 </body>
 </html>
