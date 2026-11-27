@@ -1,0 +1,54 @@
+/* Layout 2 - Menu Horizontal - Unidade 6 */
+:root {
+  --cor-fundo: #f5f5f5;
+  --cor-header: #2196F3;
+  --cor-texto: #222222;
+  --cor-link: #ffffff;
+  --cor-card: #ffffff;
+  --cor-borda: #dddddd;
+  --cor-destaque: #2196F3;
+  --fonte-principal: Verdana, Geneva, sans-serif;
+  --fonte-titulo: "Trebuchet MS", Verdana, sans-serif;
+  --tamanho-base: 16px;
+  --tamanho-titulo: 30px;
+  --tamanho-subtitulo: 24px;
+  --esp-pequeno: 8px;
+  --esp-medio: 16px;
+  --esp-grande: 24px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background-color: var(--cor-fundo); color: var(--cor-texto); font-family: var(--fonte-principal); font-size: var(--tamanho-base); text-align: center; }
+header { background-color: var(--cor-header); color: var(--cor-link); padding: var(--esp-medio); }
+header h1 { font-family: var(--fonte-titulo); font-size: var(--tamanho-titulo); margin-bottom: var(--esp-medio); }
+#menu-toggle { display: none; }
+.btn-abrir, .btn-fechar { display: inline-block; cursor: pointer; font-size: 28px; padding: var(--esp-pequeno) var(--esp-medio); border: 2px solid var(--cor-link); border-radius: 8px; margin-bottom: var(--esp-medio); }
+.btn-fechar { display: none; }
+#menu-toggle:checked ~ .btn-abrir { display: none; }
+#menu-toggle:checked ~ .btn-fechar { display: inline-block; }
+#menu-toggle:checked ~ nav { display: block; }
+nav { display: none; }
+nav ul { list-style: none; }
+nav li { margin: var(--esp-pequeno) 0; }
+nav a { color: var(--cor-link); text-decoration: none; display: block; padding: var(--esp-pequeno); border: 1px solid var(--cor-link); border-radius: 8px; }
+main { padding: var(--esp-grande) var(--esp-medio); }
+main h2 { font-size: var(--tamanho-subtitulo); margin-bottom: var(--esp-grande); }
+article { background-color: var(--cor-card); padding: var(--esp-medio); border: 2px solid var(--cor-borda); border-radius: 12px; margin: 0 auto var(--esp-medio) auto; max-width: 500px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+article h3 { margin-bottom: var(--esp-pequeno); }
+article p { margin-bottom: var(--esp-medio); }
+article a { color: var(--cor-destaque); }
+footer { padding: var(--esp-grande) var(--esp-medio); border-top: 2px solid var(--cor-borda); margin-top: var(--esp-grande); }
+footer p { margin-bottom: var(--esp-pequeno); }
+footer a { color: var(--cor-texto); }
+
+/* === COMPUTADOR - LAYOUT 2 === */
+@media (min-width: 800px) {
+  .btn-abrir, .btn-fechar { display: none !important; }
+  header { position: sticky; top: 0; z-index: 100; }
+  nav { display: block !important; position: sticky; top: 0; background-color: var(--cor-header); padding: var(--esp-pequeno); }
+  nav ul { display: flex; justify-content: center; gap: var(--esp-medio); }
+  nav li { margin: 0; }
+  nav a { border: none; font-weight: bold; }
+  main { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--esp-medio); max-width: 1100px; margin: 0 auto; }
+  main h2 { grid-column: 1 / -1; }
+  article { max-width: none; margin: 0; }
+}
