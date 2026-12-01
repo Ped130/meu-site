@@ -1,52 +1,119 @@
-/* Layout 1 - Menu Vertical - Unidade 6 */
-:root {
-  --cor-fundo: #111111;
-  --cor-header: #000000;
-  --cor-texto: #ffffff;
-  --cor-link: #ffffff;
-  --cor-card: #1e1e1e;
-  --cor-borda: #444444;
-  --cor-destaque: #ffcc00;
-  --fonte-principal: Arial, Helvetica, sans-serif;
-  --fonte-titulo: "Segoe UI", Arial, sans-serif;
-  --tamanho-base: 16px;
-  --tamanho-titulo: 28px;
-  --tamanho-subtitulo: 22px;
-  --esp-pequeno: 8px;
-  --esp-medio: 16px;
-  --esp-grande: 24px;
+* {
+  box-sizing: border-box;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { background-color: var(--cor-fundo); color: var(--cor-texto); font-family: var(--fonte-principal); font-size: var(--tamanho-base); text-align: center; }
-header { background-color: var(--cor-header); padding: var(--esp-medio); border-bottom: 2px solid var(--cor-borda); }
-header h1 { font-family: var(--fonte-titulo); font-size: var(--tamanho-titulo); margin-bottom: var(--esp-medio); }
-#menu-toggle { display: none; }
-.btn-abrir, .btn-fechar { display: inline-block; cursor: pointer; font-size: 28px; padding: var(--esp-pequeno) var(--esp-medio); border: 2px solid var(--cor-borda); border-radius: 8px; margin-bottom: var(--esp-medio); }
-.btn-fechar { display: none; }
-#menu-toggle:checked ~ .btn-abrir { display: none; }
-#menu-toggle:checked ~ .btn-fechar { display: inline-block; }
-#menu-toggle:checked ~ nav { display: block; }
-nav { display: none; }
-nav ul { list-style: none; }
-nav li { margin: var(--esp-pequeno) 0; }
-nav a { color: var(--cor-link); text-decoration: none; display: block; padding: var(--esp-pequeno); border: 1px solid var(--cor-borda); border-radius: 8px; }
-main { padding: var(--esp-grande) var(--esp-medio); }
-main h2 { font-size: var(--tamanho-subtitulo); margin-bottom: var(--esp-grande); }
-article { background-color: var(--cor-card); padding: var(--esp-medio); border: 2px solid var(--cor-borda); border-radius: 12px; margin: 0 auto var(--esp-medio) auto; max-width: 500px; }
-article h3 { margin-bottom: var(--esp-pequeno); }
-article p { margin-bottom: var(--esp-medio); }
-article a { color: var(--cor-destaque); }
-footer { padding: var(--esp-grande) var(--esp-medio); border-top: 2px solid var(--cor-borda); margin-top: var(--esp-grande); }
-footer p { margin-bottom: var(--esp-pequeno); }
-footer a { color: var(--cor-texto); }
 
-/* === COMPUTADOR - LAYOUT 1 === */
-@media (min-width: 800px) {
-  .btn-abrir, .btn-fechar { display: none !important; }
-  header { margin-left: 220px; text-align: left; }
-  nav { display: block !important; position: fixed; left: 0; top: 0; width: 220px; height: 100vh; background-color: var(--cor-header); padding: var(--esp-grande) var(--esp-medio); border-right: 2px solid var(--cor-borda); z-index: 100; }
-  main { margin-left: 220px; display: grid; grid-template-columns: 1fr 1fr; gap: var(--esp-medio); max-width: 1000px; }
-  main h2 { grid-column: 1 / -1; }
-  article { max-width: none; margin: 0; }
-  footer { margin-left: 220px; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ===== HEADER / MENU ===== */
+header {
+  background: #222;
+  color: white;
+  padding: 15px;
+  position: relative;
+}
+
+#menu-toggle {
+  display: none;
+}
+
+.btn-abrir, .btn-fechar {
+  font-size: 28px;
+  cursor: pointer;
+  position: absolute;
+  right: 15px;
+  top: 12px;
+}
+
+/* Começa: mostra abrir, esconde fechar e esconde menu */
+.btn-abrir {
+  display: block;
+}
+.btn-fechar {
+  display: none;
+}
+nav {
+  display: none;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 15px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+}
+
+/* Mostra menu ao passar o mouse por cima do header */
+header:hover nav {
+  display: block;
+}
+
+/* Mostra/esconde com clique - só CSS */
+#menu-toggle:checked ~ header nav {
+  display: block;
+}
+#menu-toggle:checked ~ header .btn-abrir {
+  display: none;
+}
+#menu-toggle:checked ~ header .btn-fechar {
+  display: block;
+}
+
+/* ===== COLEÇÃO RESPONSIVA ===== */
+.colecao {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  padding: 15px;
+}
+
+.colecao article {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 15px;
+  background: #f9f9f9;
+}
+
+main h2 {
+  padding: 0 15px;
+}
+
+footer {
+  padding: 15px;
+  background: #eee;
+}
+
+/* Em tela grande, menu sempre visível em linha */
+@media (min-width: 768px) {
+  nav {
+    display: block;
+  }
+  nav ul {
+    flex-direction: row;
+  }
+  .btn-abrir, .btn-fechar {
+    display: none;
+  }
+}
+
+/* Na impressão, menu some */
+@media print {
+  nav, .btn-abrir, .btn-fechar, #menu-toggle {
+    display: none !important;
+  }
 }
